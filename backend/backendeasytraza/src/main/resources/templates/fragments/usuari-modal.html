@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div xmlns:th="http://www.thymeleaf.org"
+     th:fragment="userModal">
+
+    <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalTitle" aria-hidden="true">
+
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 id="userModalTitle" class="modal-title"
+                        th:text="#{usuari.modal.titol}">
+                        Usuari
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <form id="userForm" method="post">
+
+                    <div class="modal-body">
+
+                        <input type="hidden" id="userId" name="id">
+
+                        <div th:if="${errorMessage}"
+                             class="alert alert-danger mb-3"
+                             th:text="${errorMessage}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" for="nomUsuari"
+                                   th:text="#{usuari.nom}">
+                                Nom usuari
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="nomUsuari"
+                                   name="nomUsuari"
+                                   required maxlength="100"
+                                   th:placeholder="#{usuari.nom.placeholder}">
+                        </div>
+
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   id="esAdmin"
+                                   name="esAdmin"
+                                   value="true">
+                            <label class="form-check-label fw-bold"
+                                   for="esAdmin"
+                                   th:text="#{usuari.esAdmin}">
+                                És administrador
+                            </label>
+                        </div>
+
+                        <div id="admin-fields">
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold" for="email"
+                                       th:text="#{usuari.email}">
+                                    Correu electrònic
+                                </label>
+
+                                <input type="email"
+                                       class="form-control"
+                                       id="email"
+                                       name="email"
+                                       required
+                                       th:placeholder="#{usuari.email.placeholder}">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold" for="password"
+                                       th:text="#{usuari.password}">
+                                    Contrasenya
+                                </label>
+
+                                <div class="input-group">
+                                    <input type="password"
+                                           class="form-control"
+                                           id="password"
+                                           name="password"
+                                           th:placeholder="#{usuari.password.placeholder.crear}">
+
+                                    <button class="btn btn-outline-secondary"
+                                            type="button"
+                                            id="togglePassword">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal"
+                                th:text="#{usuari.modal.cancel}">
+                            Cancel·lar
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-success"
+                                th:text="#{usuari.modal.guardar}">
+                            Guardar
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+</html>

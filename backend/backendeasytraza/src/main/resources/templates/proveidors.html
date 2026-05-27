@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{proveidor.llista.titol}">Llista de proveïdors</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <script th:src="@{/js/proveidors.js}" defer></script>
+
+    <!-- INLINE I18N -->
+    <script th:inline="javascript">
+        const msgCrearProveidor = /*[[#{proveidor.modal.crear}]]*/ "Crear proveïdor";
+        const msgEditarProveidor = /*[[#{proveidor.modal.editar}]]*/ "Editar proveïdor";
+        const msgProveidorTitol = /*[[#{proveidor.modal.titol}]]*/ "Proveïdor";
+    </script>
+</head>
+
+<body>
+
+    <div th:insert="~{layout/sidebar :: sidebar}"></div>
+
+    <div class="content">
+
+        <div class="topbar d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom">
+            <h2 th:text="#{proveidor.llista.titol}">Llista de proveïdors</h2>
+
+            <div class="current-user" sec:authorize="isAuthenticated()">
+                <span th:text="#{proveidor.sessio.iniciada}">Sessió iniciada com:</span>
+                <strong sec:authentication="name"></strong>
+            </div>
+        </div>
+
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="#{${errorMessage}}"></div>
+
+        <div class="card shadow-sm mb-4 bg-light">
+            <div class="card-body">
+                <form method="get" action="/proveidors" class="row g-3 align-items-end">
+                    <div class="col-md-3">
+                        <label class="form-label small fw-bold" th:text="#{proveidor.filtres.nom}">Nom</label>
+                        <input type="text" name="nomProveidor" class="form-control" th:placeholder="#{proveidor.filtres.nom}" th:value="${nomProveidor}" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small fw-bold" th:text="#{proveidor.filtres.cif}">CIF</label>
+                        <input type="text" name="cif" class="form-control" th:placeholder="#{proveidor.filtres.cif}" th:value="${cif}" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-bold" th:text="#{proveidor.filtres.adreca}">Adreça</label>
+                        <input type="text" name="adreca" class="form-control" th:placeholder="#{proveidor.filtres.adreca}" th:value="${adreca}" />
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-primary w-100">
+                            <i class="bi bi-funnel me-2"></i><span th:text="#{proveidor.filtres.filtrar}">Filtrar</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <button class="btn btn-success"
+                    onclick="openCreateModal()"
+                    data-bs-toggle="modal"
+                    data-bs-target="#proveidorModal"
+                    >
+                <i class="bi bi-plus-circle me-2"></i><span th:text="#{proveidor.llista.nou}">Nou proveïdor</span>
+            </button>
+        </div>
+
+        <div th:replace="~{fragments/proveidor-modal :: proveidorModal}"></div>
+        <div th:replace="~{fragments/proveidor-modal-borrar :: deleteProveidorModal}"></div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-0">
+                <table class="table table-striped table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-3" th:text="#{proveidor.llista.nom}">Nom de proveïdor</th>
+                            <th>CIF</th>
+                            <th th:text="#{proveidor.llista.adreca}">Adreça</th>
+                            <th th:text="#{proveidor.llista.anotacions}">Anotacions</th>
+                            <th class="pe-3" data-no-sort th:text="#{proveidor.llista.accions}">Accions</th>
+                        </tr>
+                    </thead>
+        
+                    <tbody>
+                        <tr th:each="proveidor : ${proveidors}">
+                            <td class="ps-3" th:text="${proveidor.nomProveidor}"></td>
+                            <td th:text="${proveidor.cif}"></td>
+                            <td th:text="${proveidor.adreca}"></td>
+                            <td th:text="${proveidor.anotacions}"></td>
+        
+                            <td class="pe-3">
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-warning btn-sm"
+                                            th:data-id="${proveidor.id}"
+                                            th:data-nom="${proveidor.nomProveidor}"
+                                            th:data-cif="${proveidor.cif}"
+                                            th:data-adreca="${proveidor.adreca}"
+                                            th:data-anotacions="${proveidor.anotacions}"
+                                            onclick="openEditFromButton(this)"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#proveidorModal">
+                                        <i class="bi bi-pencil-square me-2"></i><span th:text="#{proveidor.llista.editar}">Editar</span>
+                                    </button>
+        
+                                    <button class="btn btn-danger btn-sm"
+                                            th:data-id="${proveidor.id}"
+                                            onclick="openDeleteModal(this)"
+                                            data-bs-toggle="modal"                                            
+                                            data-bs-target="#deleteProveidorModal">
+                                        <i class="bi bi-trash me-2"></i><span th:text="#{proveidor.llista.eliminar}">Eliminar</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script th:if="${openModal}">
+        const modal = new bootstrap.Modal(document.getElementById('proveidorModal'));
+        modal.show();
+    </script>
+
+</body>
+</html>

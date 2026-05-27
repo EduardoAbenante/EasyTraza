@@ -1,0 +1,41 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <div th:fragment="closeAlbaraModal">
+    <div class="modal fade" id="closeAlbaraModal" tabindex="-1" aria-labelledby="closeAlbaraModalTitle" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="closeAlbaraModalTitle" th:text="#{albara.client.tancar.titol}">Tancar albarà</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="modal-body py-4 text-center">
+            <i class="bi bi-check-circle text-success mb-3" style="font-size: 3rem;"></i>
+            <p class="fs-5" th:text="#{albara.client.tancar.pregunta}">Segur que vols tancar aquest albarà?</p>
+            <p class="text-muted small" th:text="#{albara.client.tancar.advertencia}">Un cop tancat, no es podrà editar.</p>
+          </div>
+
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+              th:text="#{albara.client.modal.cancel}"
+            >
+              Cancel·lar
+            </button>
+
+            <form id="closeAlbaraForm" method="post">
+              <button type="submit" class="btn btn-success" th:text="#{albara.client.tancar.confirmar}">Tancar</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</html>

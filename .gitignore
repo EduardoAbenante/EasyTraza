@@ -1,0 +1,112 @@
+##############################
+# GLOBAL
+##############################
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*.DS_Store
+Thumbs.db
+
+##############################
+# IDEs
+##############################
+
+# IntelliJ / Android Studio
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# VS Code
+.vscode/
+
+##############################
+# JAVA / MAVEN (Spring Boot)
+##############################
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# Spring Boot
+*.jar
+*.war
+*.ear
+spring.log
+
+# Lombok
+lombok.config
+
+##############################
+# ANDROID / KOTLIN (Jetpack Compose)
+##############################
+
+# Gradle
+.gradle/
+build/
+**/build/
+local.properties
+gradle-app.setting
+
+# Android
+captures/
+outputs/
+*.apk
+*.ap_ 
+*.aab
+*.dex
+*.class
+*.keystore
+*.jks
+
+# NDK
+obj/
+
+# Jetpack Compose preview cache
+*.preview.cache
+
+# Kotlin
+*.kotlin_module
+*.kts~
+*.class
+
+##############################
+# OS-SPECIFIC
+##############################
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+##############################
+# LOGS / TEMP
+##############################
+logs/
+*.log
+log/
+tmp/
+temp/
+
+##############################
+# ENV / SECRETS
+##############################
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.crt
+*.der

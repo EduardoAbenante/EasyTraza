@@ -1,0 +1,336 @@
+= EasyTraza – Sistema Integral de Traçabilitat Alimentària
+:toc:
+:toclevels: 3
+:icons: font
+:sectnums:
+:experimental:
+
+[.text-center]
+image:https://img.shields.io/badge/Java-17-orange[]
+image:https://img.shields.io/badge/Spring_Boot-3.x-brightgreen[]
+image:https://img.shields.io/badge/Kotlin-Android-purple[]
+image:https://img.shields.io/badge/MySQL-8-blue[]
+image:https://img.shields.io/badge/License-Educational-lightgrey[]
+
+== Introducció
+
+EasyTraza és una solució integral de traçabilitat alimentària orientada a negocis que necessiten controlar l’origen, ús i destí de la matèria primera utilitzada durant la producció d’aliments.
+
+El sistema permet garantir:
+
+* Control exhaustiu de lots i moviments
+* Compliment normatiu en seguretat alimentària
+* Facilitat d’ús per a operaris i administradors
+* Capacitat d’auditoria i seguiment d’incidències
+
+El projecte està format per tres components principals:
+
+* *Backend*: API REST desenvolupada amb Spring Boot
+* *Mobile*: Aplicació Android nativa amb Kotlin i Jetpack Compose
+* *Web*: Client administratiu amb Thymeleaf, HTML i CSS
+
+== Vídeo Promocional / Demo
+
+👉 *Enllaç al vídeo:* https://drive.google.com/file/d/1ji73NARmhcbNQJopy3Gyt4VmiM1I6aT5/view?usp=sharing
+
+== Arquitectura del Sistema
+
+El sistema segueix una arquitectura client-servidor desacoblada:
+
+* Backend REST centralitzat
+* Clients independents (Web + Android)
+* Persistència MySQL
+* Arquitectura escalable i modular
+* Autenticació i control d’accés segur
+
+
+== Arquitectura del Repositori
+
+[source,text]
+----
+/
+├── backend/          → Projecte Spring Boot (API REST)
+├── mobile/           → Aplicació Android (Kotlin + Jetpack Compose)
+├── documentacio/     → Memòria del projecte en AsciiDoc
+└── README.adoc       → Document principal del repositori
+----
+
+Aquesta estructura separa clarament backend, clients i documentació tècnica, seguint una organització professional.
+
+== Tecnologies Utilitzades
+
+[cols="1,3"]
+|===
+|Component |Tecnologies
+
+|Backend
+|Java 17, Spring Boot, Spring Security, JPA, Maven
+
+|Mobile
+|Kotlin, Jetpack Compose, MVVM, StateFlow
+
+|Web
+|HTML, CSS, Thymeleaf, Bootstrap
+
+|Base de dades
+|MySQL
+
+|Documentació
+|AsciiDoc
+
+|Control de versions
+|Git + GitLab
+|===
+
+== Funcionalitats Principals
+
+=== Autenticació i Seguretat
+
+El sistema incorpora un model de seguretat complet basat en estàndards moderns.
+
+[cols="1,4"]
+|===
+|Codi |Funcionalitat
+
+|RF25
+|Login amb correu i contrasenya
+
+|RF26
+|Recuperació de contrasenya via correu electrònic
+
+|RF28
+|Logout segur
+
+|RF29
+|Identificació simplificada per operaris
+|===
+
+[IMPORTANT]
+====
+Les contrasenyes s’emmagatzemen xifrades mitjançant BCrypt.
+====
+
+[NOTE]
+====
+Les sessions tenen una caducitat automàtica d’1 hora per millorar la seguretat.
+====
+
+També s’implementen:
+
+* Comunicació xifrada via HTTPS
+* Restricció d’URL no autoritzades
+* Protecció de dades personals
+* Control de permisos segons rol
+
+=== Gestió d’Entitats (CRUD)
+
+El sistema implementa CRUD complet per a totes les entitats principals.
+
+[cols="1,4"]
+|===
+|Codi |Entitat
+
+|RF01
+|Productes
+
+|RF02
+|Clients
+
+|RF03
+|Usuaris i operaris
+
+|RF04
+|Matèries primeres
+
+|RF05
+|Albarans de client
+
+|RF07
+|Albarans de proveïdor
+
+|RF08
+|Proveïdors
+|===
+
+Cada mòdul inclou:
+
+* Llistats filtrables i ordenables
+* Formularis validats
+* Missatges d’error i validació
+* Gestió de permisos
+* Control segons estat funcional
+
+=== Gestió de Lots
+
+La gestió de lots representa el nucli principal del sistema.
+
+[cols="1,4"]
+|===
+|Codi |Funcionalitat
+
+|RF10
+|Iniciar lot
+
+|RF11
+|Finalitzar lot
+|===
+
+Funcionalitats destacades:
+
+* Control d’estats (*en estoc*, *obert*, *acabat*)
+* Validació de lot obert anterior
+* Associació automàtica a producció
+* Historial complet de traçabilitat
+
+[IMPORTANT]
+====
+Els lots permeten reconstruir completament la cadena de producció en cas d’incidència alimentària.
+====
+
+=== Gestió d’Albarans
+
+El sistema permet gestionar albarans de client i de proveïdor.
+
+Funcionalitats principals:
+
+* Creació amb múltiples línies
+* Edició condicionada segons estat
+* Associació automàtica de lots oberts
+* Validació de proveïdor i matèria primera
+* OCR opcional per lectura automàtica
+
+[NOTE]
+====
+Els albarans lliurats no poden modificar-se per garantir integritat de dades.
+====
+
+=== Gràfics i Estadístiques
+
+Implementació del requisit RF23:
+
+* Selecció de mes
+* Selecció de producte
+* Gràfics de línies
+* Resum mensual
+* Actualització dinàmica segons filtres
+
+=== Aplicació Android
+
+L’aplicació mòbil està orientada a operaris i producció.
+
+Característiques tècniques:
+
+* Jetpack Compose
+* Arquitectura MVVM
+* StateFlow
+* Clean Architecture
+* Configuració persistent de servidor
+* Multidioma (català i castellà)
+* Interfície responsive i simplificada
+
+=== Client Web
+
+El client web està orientat a administració i gestió avançada.
+
+Inclou:
+
+* CRUD complet
+* Gràfics i informes
+* Gestió administrativa
+* Disseny responsive
+* Llistats avançats
+
+== Captures de Pantalla
+
+=== Aplicació Android
+
+.Mobile – Pantalla de Login
+image::documentacio/readme/mobile_login.png[align=center,width=250]
+
+.Mobile – Gestió de Lots
+image::documentacio/readme/mobile_lots.png[align=center,width=250]
+
+.Mobile – Gestió de albarans
+image::documentacio/readme/mobile_albarans.png[align=center,width=250]
+
+=== Aplicació Web
+
+.Web – Pantalla de login
+image::documentacio/readme/web_login.png[align=center,width=700]
+
+.Web – Gestió d’Albarans
+image::documentacio/readme/web_albarans.png[align=center,width=700]
+
+.Web – Informes mensuals
+image::documentacio/readme/web_informe.png[align=center,width=700]
+
+
+== Requeriments Tècnics
+
+=== Backend
+* Java 17
+* Spring Boot
+* Maven
+* Arquitectura en capes
+* Logs persistents
+* Gestió global d’excepcions
+
+=== Mobile
+* Android Studio
+* Kotlin
+* Jetpack Compose
+* MVVM + StateFlow
+
+=== Web
+* HTML5
+* CSS3
+* Thymeleaf
+* Bootstrap personalitzat
+
+=== Base de Dades
+
+* MySQL
+* Integritat referencial
+* Relacions completes entre lots, producció i albarans
+
+
+== Decisions Tècniques
+
+* Totes les entitats fan servir valors autincrementals com a clau primaria per simplicitat a la creació de les entitats, tot i que es controlen restriccions amb altres mecanismes
+* Per falta de temps, les imatges processades amb OCR no s'emmagatcenen al sistema, només es procesen per extraure el text i després es borren
+* S'ha afegit la possibilitat d'obrir o tancar lots desde l'interficie web tot i que es contemplaba només per l'aplicació mòbil, per aconseguir paritat a l'aplicació web que de per si funciona com a eina administrativa i de gestió avançada
+
+== Propostes de Millora
+
+* Integració OCR completa
+* Exportació PDF d’albarans
+* Sistema de notificacions
+* Alertes de caducitat de lots
+* Sistema de comandes (RF30)
+* Emmagatzematge d’imatges
+* Seguretat avançada al client Android
+* Seguretat a API REST
+
+== Conclusions
+
+EasyTraza ha permès aplicar coneixements en:
+
+* Arquitectura professional
+* Desenvolupament multiplataforma
+* APIs REST 
+* Gestió de projectes amb GitLab
+* Disseny UI/UX
+* Documentació tècnica 
+* Internacionalització web amb I18n + Thymeleaf
+
+El projecte representa un entorn real de traçabilitat alimentària i consolida competències tècniques i metodològiques pròpies d’un entorn professional.
+
+== Autor
+
+*Eduardo Javier Abenante Carrión* +
+DAM2 – Institut Nicolau Copèrnic +
+Terrassa, 2026
+
+== Llicència
+
+Projecte desenvolupat amb finalitats educatives i formatives.

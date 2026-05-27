@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{error.titol}">Error</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .error-container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #b30000;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        a {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #8b4513;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        a:hover {
+            background: #6e3610;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="error-container">
+    <h1 th:text="#{error.titol}">Error</h1>
+
+    <p th:text="#{${errorMessage}} ?: #{error.desconegut}">
+        S'ha produït un error inesperat.
+    </p>
+
+    <a th:href="@{/}" th:text="#{error.tornar}">
+        Tornar a l'inici
+    </a>
+</div>
+
+</body>
+</html>

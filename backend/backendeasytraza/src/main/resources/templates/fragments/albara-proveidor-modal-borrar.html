@@ -1,0 +1,46 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div th:fragment="deleteAlbaraModal">
+
+<div class="modal fade" id="deleteAlbaraModal" tabindex="-1" aria-labelledby="deleteModalTitle" aria-hidden="true">
+  <div class="modal-dialog">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="deleteModalTitle" th:text="#{albaraProveidor.delete.titol}">
+          Eliminar albarà
+        </h5>
+
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body py-4 text-center">
+        <i class="bi bi-exclamation-triangle text-danger mb-3" style="font-size: 3rem;"></i>
+        <p class="mb-0" th:text="#{albaraProveidor.delete.pregunta}">
+          Segur que vols eliminar aquest albarà?
+        </p>
+      </div>
+
+      <div class="modal-footer">
+
+        <button class="btn btn-secondary" data-bs-dismiss="modal"
+                th:text="#{albaraProveidor.delete.cancel}">
+          Cancel·lar
+        </button>
+
+        <a id="confirmDeleteBtn" class="btn btn-danger">
+          <i class="bi bi-trash me-2"></i><span th:text="#{albaraProveidor.delete.confirm}">Eliminar</span>
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+</div>
+
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div th:fragment="albaraModal">
+
+<div class="modal fade" id="albaraModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle"
+            th:text="#{albaraProveidor.modal.titolNou}">
+            Nou albarà proveïdor
+        </h5>
+
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <form id="albaraForm" method="post" action="/albarans-proveidor/create">
+        <input type="hidden" name="id" id="albaraId">
+
+        <div class="modal-body">
+
+          <!-- PROVEÏDOR I DATA -->
+          <div class="row g-3 mb-4">
+
+            <div class="col-md-6">
+              <label class="form-label fw-bold" th:text="#{albaraProveidor.modal.proveidor}">
+                Proveïdor *
+              </label>
+
+              <select class="form-select" name="proveidorId" required>
+                <option value="" th:text="#{albaraProveidor.modal.seleccionaProveidor}">
+                  Selecciona proveïdor
+                </option>
+
+                <option th:each="p : ${proveidors}"
+                        th:value="${p.id}"
+                        th:text="${p.nomProveidor}">
+                </option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-bold" th:text="#{albaraProveidor.modal.dataRecepcio}">
+                Data recepció
+              </label>
+              <input type="date" class="form-control" name="dataRecepcio" required>
+            </div>
+
+          </div>
+
+          <hr/>
+
+          <!-- Lots -->
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0"><i class="bi bi-box-seam me-2"></i><span th:text="#{albaraProveidor.modal.lots}">Lots</span></h5>
+            <button type="button"
+                    class="btn btn-success btn-sm px-3"
+                    onclick="addLinia()">
+              <i class="bi bi-plus-circle me-1"></i><span th:text="#{albaraProveidor.modal.afegirLot}">+ Afegir lot</span>
+            </button>
+          </div>
+
+          <div id="liniesContainer" class="mt-2"></div>
+
+        </div>
+
+        <!-- Template para nuevas líneas (se usa en albarans-proveidor.html o JS) -->
+        <template id="liniaTemplate">
+          <div class="card mb-3 border-0 bg-light linia-item position-relative overflow-hidden">
+            <div class="position-absolute start-0 top-0 bottom-0 bg-primary" style="width: 5px;"></div>
+            <div class="card-body p-4">
+              <div class="row g-3">
+                <div class="col-md-3">
+                  <label class="form-label text-muted x-small" th:text="#{liniaProveidor.lotId}">Lot ID</label>
+                  <input class="form-control" name="idLot" required>
+                </div>
+
+                <div class="col-md-3">
+                  <label class="form-label text-muted x-small" th:text="#{liniaProveidor.materia}">Matèria</label>
+                  <select class="form-select" name="materiaPrimeraId" required>
+                    <option value="" th:text="#{albaraProveidor.modal.seleccionaMateria}">Selecciona matèria</option>
+                    <option th:each="m : ${materies}"
+                            th:value="${m.id}"
+                            th:text="${m.nomMateria}">
+                    </option>
+                  </select>
+                </div>
+
+                <div class="col-md-2">
+                  <label class="form-label text-muted x-small" th:text="#{liniaProveidor.quantitat}">Quantitat</label>
+                  <input type="number" class="form-control" name="quantitat" required min="0.01" step="0.01">
+                </div>
+
+                <div class="col-md-2">
+                  <label class="form-label text-muted x-small" th:text="#{liniaProveidor.unitat}">Unitat</label>
+                  <input class="form-control" name="unitat">
+                </div>
+
+                <div class="col-md-2">
+                  <label class="form-label text-muted x-small" th:text="#{liniaProveidor.caducitat}">Caducitat</label>
+                  <input type="date" class="form-control" name="dataCaducitat">
+                </div>
+              </div>
+
+              <div class="text-end mt-3 pt-3 border-top border-white">
+                <button type="button" class="btn btn-link text-danger p-0 text-decoration-none fw-bold" onclick="this.closest('.linia-item').remove()">
+                  <i class="bi bi-x-circle me-1"></i><span th:text="#{liniaProveidor.eliminar}">Eliminar línia</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <div class="modal-footer">
+
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
+                  th:text="#{albaraProveidor.modal.cancel}">
+            Cancel·lar
+          </button>
+
+          <button type="submit" class="btn btn-success"
+                  th:text="#{albaraProveidor.modal.guardar}">
+            Guardar
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+</div>
+
+</html>

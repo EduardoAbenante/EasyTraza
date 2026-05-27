@@ -1,0 +1,71 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <div th:fragment="materiaPrimerModal">
+    <div class="modal fade" id="materiaPrimerModal" tabindex="-1" aria-labelledby="materiaModalTitle" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5
+              id="materiaModalTitle"
+              class="modal-title"
+              th:text="#{materia.modal.titol}"
+            >
+              Matèria primera
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <form id="materiaPrimerForm" method="post">
+            <div class="modal-body">
+              <input type="hidden" id="materiaPrimerId" name="id" />
+
+              <div class="mb-3">
+                <label
+                  class="form-label fw-bold"
+                  for="nomMateriaPrimer"
+                  th:text="#{materia.nom}"
+                >
+                  Nom matèria primera
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nomMateriaPrimer"
+                  name="nomMateria"
+                  required
+                  maxlength="100"
+                  th:placeholder="#{materia.nom.placeholder}"
+                />
+              </div>
+            </div>
+
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+                th:text="#{materia.modal.cancel}"
+              >
+                Cancel·lar
+              </button>
+
+              <button
+                type="submit"
+                class="btn btn-success"
+                th:text="#{materia.modal.guardar}"
+              >
+                Guardar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{informes.titol}">Informe mensual</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+
+    <!-- ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+
+    <!-- JS INFORME -->
+    <script th:src="@{/js/informe-echarts.js}" defer></script>
+
+    <!-- INLINE I18N -->
+    <script th:inline="javascript">
+        const msgErrorCarregar = /*[[#{informes.error.carregar}]]*/ "Error carregant dades:";
+        const msgEixX = /*[[#{informes.eix.x}]]*/ "Dies del mes";
+        const msgEixY = /*[[#{informes.eix.y}]]*/ "Quantitat";
+    </script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div th:insert="~{layout/sidebar :: sidebar}"></div>
+
+    <!-- CONTENIDO -->
+    <div class="content">
+
+        <div class="topbar d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom">
+            <h2 th:text="#{informes.titol}">Informe mensual</h2>
+
+            <!-- Usuario actual -->
+            <div class="current-user" sec:authorize="isAuthenticated()">
+                <span th:text="#{informes.sessio.iniciada}">Sessió iniciada com:</span>
+                <strong sec:authentication="name"></strong>
+            </div>
+        </div>
+
+        <!-- ERROR -->
+        <div th:if="${errorMessage}" class="alert alert-danger" th:text="#{${errorMessage}}"></div>
+
+        <!-- FILTRES -->
+        <div class="card shadow-sm mb-4 bg-light">
+            <div class="card-body">
+                <div class="row g-3">
+                    <!-- MES -->
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold" th:text="#{informes.mes}">Mes</label>
+                        <select id="selectMes" class="form-select">
+                            <option th:each="m : ${mesos}"
+                                    th:value="${m}"
+                                    th:text="${m}"
+                                    th:selected="${m.equals(mes)}">
+                            </option>
+                        </select>
+                    </div>
+        
+                    <!-- PRODUCTE -->
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold" th:text="#{informes.producte}">Producte</label>
+                        <select id="selectProducte" class="form-select">
+                            <option value="" th:text="#{informes.producte.tots}">Tots els productes</option>
+        
+                            <option th:each="p : ${productes}"
+                                    th:value="${p.id}"
+                                    th:text="${p.nomProducte}"
+                                    th:selected="${producteId != null and p.id == producteId}">
+                            </option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESUM -->
+        <div class="informe-resum-card mb-4">
+            <h5 class="mb-1" th:text="#{informes.total}">Total unitats venudes:</h5>
+            <div class="h2 mb-0 fw-bold" id="totalMes" th:text="${dadesGrafic.totalMes}">0</div>
+            <!-- Removed text-primary and used the informe-resum-card styling for color -->
+            </div>
+
+        <!-- GRÀFIC -->
+        <div class="card shadow-sm p-3">
+            <div id="grafica" style="width: 100%; height: 100%; min-height: 380px;"></div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <div th:fragment="deleteMateriaPrimeraModal">
+    <div class="modal fade" id="deleteMateriaPrimeraModal" tabindex="-1" aria-labelledby="deleteMateriaModalTitle" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="deleteMateriaModalTitle" th:text="#{materia.delete.titol}">
+              Eliminar matèria primera
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="modal-body py-4 text-center">
+            <i class="bi bi-trash text-danger mb-3" style="font-size: 3rem;"></i>
+            <p class="mb-0 fs-5" th:text="#{materia.delete.pregunta}">
+              Segur que vols eliminar aquesta matèria primera?
+            </p>
+          </div>
+
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+              th:text="#{materia.delete.cancel}"
+            >
+              Cancel·lar
+            </button>
+
+            <a
+              id="confirmDeleteBtn"
+              class="btn btn-danger"
+            >
+              <i class="bi bi-trash me-2"></i><span th:text="#{materia.delete.confirm}">Eliminar</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</html>

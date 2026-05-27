@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<div xmlns:th="http://www.thymeleaf.org"
+     th:fragment="proveidorModal">
+
+    <div class="modal fade" id="proveidorModal" tabindex="-1" aria-labelledby="proveidorModalTitle" aria-hidden="true">
+
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 id="proveidorModalTitle" class="modal-title"
+                        th:text="#{proveidor.modal.titol}">
+                        Proveïdor
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <form id="proveidorForm" method="post">
+
+                    <div class="modal-body">
+
+                        <input type="hidden" id="proveidorId" name="id">
+
+                        <div th:if="${errorMessage}"
+                             class="alert alert-danger mb-3"
+                             th:text="${errorMessage}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" for="nomProveidor"
+                                   th:text="#{proveidor.nom}">
+                                Nom proveïdor
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="nomProveidor"
+                                   name="nomProveidor"
+                                   required maxlength="100"
+                                   th:placeholder="#{proveidor.nom.placeholder}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" for="cif">CIF</label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="cif"
+                                   name="cif"
+                                   required maxlength="100"
+                                   pattern="^[ABCDEFGHJKLMNPQRSUVW]\d{7}[0-9A-J]$"
+                                   th:placeholder="#{proveidor.cif.placeholder}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" for="adreca"
+                                   th:text="#{proveidor.adreca}">
+                                Adreça
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="adreca"
+                                   name="adreca"
+                                   required maxlength="100"
+                                   th:placeholder="#{proveidor.adreca.placeholder}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" for="anotacions"
+                                   th:text="#{proveidor.anotacions}">
+                                Anotacions
+                            </label>
+
+                            <textarea class="form-control"
+                                      id="anotacions"
+                                      name="anotacions"
+                                      rows="3"
+                                      maxlength="1000"
+                                      th:placeholder="#{proveidor.anotacions.placeholder}">
+                            </textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal"
+                                th:text="#{proveidor.modal.cancel}">
+                            Cancel·lar
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-success"
+                                th:text="#{proveidor.modal.guardar}">
+                            Guardar
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+</html>

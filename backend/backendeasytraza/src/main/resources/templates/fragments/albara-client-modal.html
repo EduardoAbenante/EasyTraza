@@ -1,0 +1,142 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <div th:fragment="albaraModal">
+    <div class="modal fade" id="albaraModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5
+              class="modal-title"
+              id="modalTitle"
+              th:text="#{albara.client.modal.titol}"
+            >
+              Nou albarà client
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <form id="albaraForm" method="post" action="/albarans-client/create">
+            <input type="hidden" name="id" id="albaraId">
+            <div class="modal-body">
+              <div th:if="${errorMessage}" class="alert alert-danger mb-3">
+                <span th:text="${errorMessage}"></span>
+              </div>
+
+              <!-- CLIENT I DATA -->
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label
+                    class="form-label fw-bold"
+                    th:text="#{albara.client.camp.client}"
+                  >
+                    Client *
+                  </label>
+
+                  <select class="form-select" name="clientId" required>
+                    <option value="" th:text="#{albara.client.select.client}">
+                      Selecciona client
+                    </option>
+
+                    <option
+                      th:each="c : ${clients}"
+                      th:value="${c.id}"
+                      th:text="${c.nom + ' ' + c.cognom}"
+                    ></option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label
+                    class="form-label fw-bold"
+                    th:text="#{albara.client.camp.data}"
+                  >
+                    Data producció *
+                  </label>
+
+                  <input
+                    type="date"
+                    class="form-control"
+                    name="dataProduccio"
+                    required
+                  />
+                </div>
+              </div>
+
+              <hr />
+
+              <!-- LÍNIES -->
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0"><i class="bi bi-list-ul me-2"></i><span th:text="#{albara.client.linies.titol}">Línies</span></h5>
+                <button
+                  type="button"
+                  class="btn btn-success btn-sm px-3"
+                  onclick="addLinia()"
+                >
+                  <i class="bi bi-plus-circle me-1"></i><span th:text="#{albara.client.linies.afegir}">+ Afegir línia</span>
+                </button>
+              </div>
+
+              <div id="liniesContainer" class="mt-2"></div>
+            </div>
+
+            <!-- Template para nuevas líneas -->
+            <template id="liniaTemplate">
+              <div class="card mb-3 border-0 bg-light linia-item position-relative overflow-hidden">
+                <div class="position-absolute start-0 top-0 bottom-0 bg-success" style="width: 5px;"></div>
+                <div class="card-body p-4">
+                  <div class="row g-3">
+                    <div class="col-md-8">
+                      <label class="form-label text-muted x-small" th:text="#{linia.producte}">Producte *</label>
+                      <select class="form-select" name="producteId" required>
+                        <option value="" th:text="#{linia.selecciona}">Selecciona producte</option>
+                        <option th:each="p : ${productes}"
+                                th:value="${p.id}"
+                                th:text="${p.nomProducte}">
+                        </option>
+                      </select>
+                    </div>
+
+                    <div class="col-md-4">
+                      <label class="form-label text-muted x-small" th:text="#{linia.quantitat}">Quantitat *</label>
+                      <input type="number" min="1" class="form-control" name="quantitat" required>
+                    </div>
+                  </div>
+
+                  <div class="text-end mt-3 pt-3 border-top border-white">
+                    <button type="button" class="btn btn-link text-danger p-0 text-decoration-none fw-bold" onclick="this.closest('.linia-item').remove()">
+                      <i class="bi bi-x-circle me-1"></i><span th:text="#{linia.eliminar}">Eliminar línia</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </template>
+
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+                th:text="#{albara.client.modal.cancel}"
+              >
+                Cancel·lar
+              </button>
+
+              <button
+                type="submit"
+                class="btn btn-success"
+                th:text="#{albara.client.modal.guardar}"
+              >
+                Guardar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</html>

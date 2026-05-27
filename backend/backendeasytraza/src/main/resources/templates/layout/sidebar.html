@@ -1,0 +1,39 @@
+<div th:fragment="sidebar">
+
+  <div class="sidebar d-flex flex-column">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="m-0">EasyTraza</h3>
+
+      <!-- Selector de idioma compacto -->
+      <a th:if="${#locale.language == 'ca'}"
+         th:href="@{/?(lang='es')}"
+         class="text-light fw-bold text-decoration-none">
+         CA
+      </a>
+      <a th:if="${#locale.language == 'es'}"
+         th:href="@{/?(lang='ca')}"
+         class="text-light fw-bold text-decoration-none">
+         ES
+      </a>
+    </div>
+
+    <a th:href="@{/usuaris}" sec:authorize="hasRole('ADMIN')" th:text="'👤 ' + #{sidebar.usuaris}"></a>
+    <a th:href="@{/proveidors}" sec:authorize="hasRole('ADMIN')" th:text="'🏭 ' + #{sidebar.proveidors}"></a>
+    <a th:href="@{/materies}" sec:authorize="hasRole('ADMIN')" th:text="'🌾 ' + #{sidebar.materies}"></a>
+    <a th:href="@{/productes}" sec:authorize="hasRole('ADMIN')" th:text="'📦 ' + #{sidebar.productes}"></a>
+    <a th:href="@{/clients}" sec:authorize="hasRole('ADMIN')" th:text="'👤 ' + #{sidebar.clients}"></a>
+    <a th:href="@{/albarans-proveidor}" sec:authorize="hasAnyRole('USER','ADMIN')" th:text="'🧾 ' + #{sidebar.albaransEntrada}"></a>
+    <a th:href="@{/albarans-client}" sec:authorize="hasAnyRole('USER','ADMIN')" th:text="'🧾 ' + #{sidebar.albaransSortida}"></a>
+    <a th:href="@{/informes}" sec:authorize="hasAnyRole('USER','ADMIN')" th:text="'📊 ' + #{sidebar.informes}"></a>
+    <a th:href="@{/lots}" sec:authorize="hasAnyRole('USER','ADMIN')" th:text="'📊 ' + #{sidebar.lots}"></a>
+    <a th:href="@{/perfil}" sec:authorize="isAuthenticated()" th:text="'⚙️ ' + #{sidebar.perfil}"></a>
+
+    <div class="sidebar-version mt-auto">
+      <form th:action="@{/logout}" method="post" sec:authorize="isAuthenticated()">
+        <button class="btn btn-danger w-100 mt-3" th:text="#{sidebar.tancarSessio}"></button>
+      </form>
+      <small class="text-light">v0.0.1</small>
+    </div>
+  </div>
+
+</div>

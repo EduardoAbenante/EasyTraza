@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div th:fragment="producteModal">
+
+    <div class="modal fade" id="producteModal" tabindex="-1" aria-labelledby="producteModalTitle" aria-hidden="true">
+
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 id="producteModalTitle" class="modal-title" th:text="#{producte.modal.titol}">Producte</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <form id="producteForm" method="post">
+
+                    <div class="modal-body">
+
+                        <input type="hidden" id="producteId" name="id">
+
+                        <div th:if="${errorMessage}" class="alert alert-danger mb-3" th:text="#{${errorMessage}}"></div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" for="nomProducte" th:text="#{producte.nom}">Nom del producte</label>
+                            <input type="text" class="form-control"
+                                   id="nomProducte"
+                                   name="nomProducte"
+                                   required
+                                   maxlength="100"
+                                   th:placeholder="#{producte.nom.placeholder}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" for="descripcio" th:text="#{producte.descripcio}">Descripció</label>
+                            <textarea class="form-control"
+                                      id="descripcio"
+                                      name="descripcio"
+                                      rows="3"
+                                      th:placeholder="#{producte.descripcio.placeholder}"></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" th:text="#{producte.modal.cancel}">
+                            Cancel·lar
+                        </button>
+
+                        <button type="submit" class="btn btn-success" th:text="#{producte.modal.guardar}">
+                            Guardar
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</html>

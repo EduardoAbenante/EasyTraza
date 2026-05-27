@@ -1,0 +1,172 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <div th:fragment="clientModal">
+    <div class="modal fade" id="clientModal" tabindex="-1" aria-labelledby="clientModalTitle" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5
+              id="clientModalTitle"
+              class="modal-title"
+              th:text="#{client.modal.titol}"
+            >
+              Client
+            </h5>
+
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <form id="clientForm" method="post">
+            <div class="modal-body">
+              <input type="hidden" id="clientId" name="id" />
+
+              <div th:if="${errorMessage}" class="alert alert-danger mb-3" th:text="${errorMessage}"></div>
+
+              <!-- NOM -->
+              <div class="mb-3">
+                <label class="form-label fw-bold" for="nom" th:text="#{client.nom}">
+                  Nom *
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nom"
+                  name="nom"
+                  required
+                  maxlength="100"
+                  pattern="^[A-Za-zÀ-ÿ\s]{2,100}$"
+                  th:title="#{client.nom.title}"
+                  th:placeholder="#{client.nom.placeholder}"
+                />
+              </div>
+
+              <!-- COGNOM -->
+              <div class="mb-3">
+                <label
+                  class="form-label fw-bold"
+                  for="cognom"
+                  th:text="#{client.cognom}"
+                >
+                  Cognom *
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  id="cognom"
+                  name="cognom"
+                  required
+                  maxlength="100"
+                  pattern="^[A-Za-zÀ-ÿ\s]{2,100}$"
+                  th:title="#{client.cognom.title}"
+                  th:placeholder="#{client.cognom.placeholder}"
+                />
+              </div>
+
+              <!-- EMAIL -->
+              <div class="mb-3">
+                <label class="form-label fw-bold" for="email" th:text="#{client.email}">
+                  Correu electrònic *
+                </label>
+
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  name="email"
+                  required
+                  th:placeholder="#{client.email.placeholder}"
+                />
+              </div>
+
+              <!-- NIF -->
+              <div class="mb-3">
+                <label class="form-label fw-bold" for="nif" th:text="#{client.nif}">
+                  NIF *
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nif"
+                  name="nif"
+                  required
+                  maxlength="9"
+                  pattern="^[0-9]{8}[A-Za-z]$"
+                  th:title="#{client.nif.title}"
+                  th:placeholder="#{client.nif.placeholder}"
+                />
+              </div>
+
+              <!-- TELÈFON -->
+              <div class="mb-3">
+                <label
+                  class="form-label fw-bold"
+                  for="telefon"
+                  th:text="#{client.telefon}"
+                >
+                  Telèfon *
+                </label>
+
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="telefon"
+                  name="telefon"
+                  pattern="^[0-9]{9}$"
+                  required
+                  th:title="#{client.telefon.title}"
+                  th:placeholder="#{client.telefon.placeholder}"
+                />
+              </div>
+
+              <!-- OBSERVACIONS -->
+              <div class="mb-3">
+                <label
+                  class="form-label fw-bold"
+                  for="observacions"
+                  th:text="#{client.observacions}"
+                >
+                  Observacions
+                </label>
+
+                <textarea
+                  class="form-control"
+                  id="observacions"
+                  name="observacions"
+                  rows="3"
+                  th:placeholder="#{client.observacions}"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+                th:text="#{client.modal.cancel}"
+              >
+                Cancel·lar
+              </button>
+
+              <button
+                type="submit"
+                class="btn btn-success"
+                th:text="#{client.modal.guardar}"
+              >
+                Guardar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</html>

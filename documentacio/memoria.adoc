@@ -1,0 +1,385 @@
+= Documentació de la Memòria (Eduardo)
+:toc:
+
+== Sprint 1
+
+=== Planificació inicial 
+==== Board inicial 
+===== Eduardo 
+.Imatge del board inicial
+image::Fotos/Sprint1_Eduardo_Inici.png[]
+
+=== Daily Standups
+
+==== Dijous 9 d'Abril
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| -
+| Crear el gitlab amb les tasques i els sprints, crear i pujar l'estructura inicial del projecte
+| -
+| 3/0
+|=====================================================================
+
+==== Divendres 10 d'Abril
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Crear el gitlab amb les tasques i els sprints, crear i pujar l'estructura inicial del projecte
+| Fer el CRUD sencer d'usuari, amb la seva pagina del frontend
+| -
+| 6/0
+|=====================================================================
+
+==== Dilluns 13 d'Abril
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Fer el CRUD sencer d'usuari, amb la seva pagina del frontend
+| Fer el Crud de proveidor i de materia primera, amb les seves pàgines del frontend, definir un estil clar per la pagina web que funcioni correctament a les 3 pagines, afegir validacions al backend i al frontend , començar amb el RF15: Connexions
+| -
+| 6/0
+|=====================================================================
+
+==== Dimecres 15 d'Abril
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Fer el Crud de proveidor i de materia primera, amb les seves pàgines del frontend, definir un estil clar per la pagina web que funcioni correctament a les 3 pagines, afegir validacions al backend i al frontend , començar amb el RF15: Connexions
+| Corregir errors i afegir atributs a les entitats, afegir els arxius necessaris per fer les connexions al backend, pulir el frontend amb validacions.
+| -
+| 3/0
+|=====================================================================
+
+==== Dijous 16 d'Abril
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+| Eduardo
+| Corregir errors i afegir atributs a les entitats, afegir els arxius necessaris per fer les connexions al backend, pulir el frontend amb validacions.
+| Acabar el RF15: Connexions, revisar el codi fet durant el sprint i afegir correcions o millores al frontend
+| -
+| 3/1
+|=====================================================================
+
+==== Board Final
+===== Eduardo
+.Imatge del board final
+image::Fotos/Sprint1_Eduardo_Final.png[]
+
+=== Retrospective Meeting
+[cols="3*", options="header"]
+|========================================================
+| Aspectes positius | Aspectes a millorar | Accions concretes
+| He aconseguit fer un bon volum de feina i establir decisions de diseny per la resta del projecte, com per exemple el diseny i el comportament del frontend web, i l'estructura del backend.  
+| - 
+| -
+|========================================================
+
+
+
+== Sprint 2
+
+=== Planificació inicial 
+==== Board inicial 
+===== Eduardo 
+image::Fotos/Sprint2_Eduardo_Inici.png[]
+
+=== Daily Standups
+
+==== Divendres 17 d'Abril
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Acabar el RF15: Connexions, revisar el codi fet durant el sprint i afegir correcions o millores al frontend
+| Organitzar les tasques del següent sprint, començar a arreglar els problemes detectats al sprint anterior a tots els RFs.
+| -
+| 6/0
+|=====================================================================
+
+==== Dilluns 20 d'Abril
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Organitzar les tasques del següent sprint, començar a arreglar els problemes detectats al sprint anterior a tots els RFs.
+| Terminar la correcció de tots els rfs del sprint anterior, fer el CRUD de productes finals, començar a fer el crud d'albarans d'entrada.
+| -
+| 6/0
+|=====================================================================
+
+==== Dimecres 22 d'Abril
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Terminar la correcció de tots els rfs del sprint anterior, fer el CRUD de productes finals, començar a fer el crud d'albarans d'entrada.
+| Acabar amb el CRUD de productes finals al frontend web, començar amb el frontend mobile
+| -
+| 3/0
+|=====================================================================
+
+==== Dijous 23 d'Abril
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Acabar amb el CRUD de productes finals al frontend web, començar amb el frontend mobile
+| Acabar la part de recepció d'albarans manualment del frontend mobile, revisar el codi fet durant el sprint
+| -
+| 3/2
+|=====================================================================
+
+==== Board Final
+===== Eduardo
+image::Fotos/Sprint2_Eduardo_Final.png[]
+
+=== Retrospective Meeting
+[cols="3*", options="header"]
+|========================================================
+| Aspectes positius | Aspectes a millorar | Accions concretes
+| 
+| L'OCR sembla que será un coll d'ampolla durant una bona part del projecte si no es prioritza fer una implementació tot i que no sigui perfecte 
+| -
+|========================================================
+
+
+
+== Sprint 3
+
+=== Planificació inicial 
+==== Board inicial 
+===== Eduardo 
+image::Fotos/Sprint3_Eduardo_Inici.png[]
+
+=== Daily Standups
+
+==== Divendres 24 d'Abril
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Acabar la part de recepció d'albarans manualment del frontend mobile, revisar el codi fet durant el sprint
+| Assignar les tasques del sprint, fer les correccions necessaries per avançar amb el sprint 3.
+| -
+| 6/0
+|=====================================================================
+
+==== Dilluns 27 d'Abril
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Assignar les tasques del sprint, fer les correccions necessaries per avançar amb el sprint 3.
+| Corregir problemes de dependencies que no permeten continuar amb el projecte
+| -
+| 3/0
+|=====================================================================
+
+==== Dilluns 4 de maig
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Corregir problemes de dependencies que no permeten continuar amb el projecte
+| Eliminar la dependencia i susbstituit per métodes manuals, implementació inicial de les dependencies per introduïr tesseract i groq al projecte, fer probes inicials amb l'ocr.
+| -
+| 6/0
+|=====================================================================
+
+==== Dimecres 6 de maig
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Eliminar la dependencia i susbstituit per métodes manuals, implementació inicial de les dependencies per introduïr tesseract i groq al projecte, fer probes inicials amb l'ocr.
+| Fer les funcionalitats de obrir i tancar lot
+| -
+| 3/0
+|=====================================================================
+
+==== Dijous 23 d'Abril
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Fer les funcionalitats de obrir i tancar lot
+| Aplicar els canvis d'albarans de proveidor de l'enunciat, revisar codi
+| -
+| 3/3
+|=====================================================================
+
+==== Board Final
+===== Eduardo
+image::Fotos/Sprint3_Eduardo_Final.png[]
+
+=== Retrospective Meeting
+[cols="3*", options="header"]
+|========================================================
+| Aspectes positius | Aspectes a millorar | Accions concretes
+| Tot i  que no esta completada l'implementació, les probes fetes amb l'ocr mostren bons resultats.
+| - 
+| -
+|========================================================
+
+
+
+== Sprint 4
+
+=== Planificació inicial 
+==== Board inicial 
+===== Eduardo 
+image::Fotos/Sprint4_Eduardo_Inici.png[]
+
+=== Daily Standups
+
+==== Divendres 8 de Maig
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Aplicar els canvis d'albarans de proveidor de l'enunciat, revisar codi
+| Organitzar el següent sprint, començar a arreglar els problemes detectats al anterior
+| -
+| 6/0
+|=====================================================================
+
+==== Dilluns 11 de Maig
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Organitzar el següent sprint, començar a arreglar els problemes detectats al anterior
+| Acabar de corregir els problemes i les tasques pendents del sprint anterior, fer l'identificació al mobile
+| -
+| 6/0
+|=====================================================================
+
+==== Dimecres 13 de Maig
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Acabar de corregir els problemes i les tasques pendents del sprint anterior, fer l'identificació al mobile
+| Acabar l'identificació mobile, fer els rfs 20-22, 25-29
+| -
+| 3/3
+|=====================================================================
+
+==== Dijous 14 de Maig
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Acabar l'identificació mobile, fer els rfs 20-22, 25-29
+| Fer el rf23, corregir codi i millorar UX i preparar per la correcció del sprint
+| -
+| 3/2
+|=====================================================================
+
+==== Board Final
+===== Eduardo
+image::Fotos/Sprint4_Eduardo_Final.png[]
+
+=== Retrospective Meeting
+[cols="3*", options="header"]
+|========================================================
+| Aspectes positius | Aspectes a millorar | Accions concretes
+| S'ha aconseguit acabar molta feina a aquest sprint, deixant que la resta de temps es pugui dedicar a pulir i resoldre problemes 
+| - 
+| -
+|========================================================
+
+
+
+== Sprint 5
+
+=== Planificació inicial 
+==== Board inicial 
+===== Eduardo 
+image::Fotos/Sprint5_Eduardo_Inici.png[]
+
+=== Daily Standups
+
+==== Divendres 15 de Maig
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Fer el rf23, corregir codi i millorar UX i preparar per la correcció del sprint
+| Planificar les tasques del següent sprint, netejar codi
+| -
+| 6/0
+|=====================================================================
+
+==== Dilluns 18 de Maig
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Planificar les tasques del següent sprint, netejar codi
+| Fer correccions del sprint anterior
+| -
+| -
+|=====================================================================
+
+==== Dimecres 20 de Maig
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Fer correccions del sprint anterior
+| Afegit logs a les clases restants, neteja de dependencies, afegit javadoc
+| -
+| 3/0
+|=====================================================================
+
+==== Dijous 21 de Maig
+[cols="5*", options="header"]
+|=====================================================================
+| Integrant | Què es va fer ahir | Què es farà avui | Problemes o preocupacions | Hores (classe/casa)
+
+| Eduardo
+| Afegit logs a les clases restants, neteja de dependencies, afegit javadoc
+| Afegit Kdoc, control global d'excepcions, correcció de bugs
+| -
+| 3/1
+|=====================================================================
+
+==== Board Final
+===== Eduardo
+image::Fotos/Sprint5_Eduardo_Final.png[]
+
+=== Retrospective Meeting
+[cols="3*", options="header"]
+|========================================================
+| Aspectes positius | Aspectes a millorar | Accions concretes
+| La semana vinent només caldrá dedicar unes poques hores a corregir errors petits o pulir detalls ja que el gruix del projecte esta acabat
+| - 
+| -
+|========================================================
